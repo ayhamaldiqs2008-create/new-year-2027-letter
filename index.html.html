@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى أختي وحبيبة قلبي — العام الجديد ٢٠٢٧</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper-bg: #f3f2ef;
+      --ink: #2c2825;
+      --ink-soft: #645d56;
+      --wax-dark: #5c1418;
+      --wax-mid: #8e2329;
+      --wax-light: #b9383f;
+      --gold: #d4af37;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--paper-bg);
+      color: var(--ink);
+      font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+      overflow-x: hidden;
+    }
+
+    /* ورق كريمي بألياف أفقية ناعمة وتظليل محيطي */
+    .paper-surface {
+      position: fixed;
+      inset: 0;
+      background-color: var(--paper-bg);
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(44, 40, 37, 0.022) 0px,
+          rgba(44, 40, 37, 0.022) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.35) 2px,
+          rgba(255, 255, 255, 0.35) 3px,
+          transparent 3px,
+          transparent 9px
+        ),
+        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.45) 0%, rgba(243, 242, 239, 0.1) 58%, rgba(196, 189, 178, 0.42) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .font-calligraphy {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+    }
+
+    .font-letter {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+    }
+
+    /* حركة الختم الشمعي */
+    .wax-seal-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, filter 0.65s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.06) translateY(-2px);
+    }
+
+    .wax-seal-btn:active {
+      transform: scale(0.96);
+    }
+
+    .wax-seal-btn.cracking {
+      animation: sealCrack 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes sealCrack {
+      0% {
+        transform: scale(1) rotate(0deg);
+        filter: drop-shadow(0 12px 20px rgba(92, 20, 24, 0.35));
+      }
+      28% {
+        transform: scale(1.12) rotate(-4deg);
+        filter: drop-shadow(0 16px 26px rgba(185, 56, 63, 0.45));
+      }
+      55% {
+        transform: scale(0.94) rotate(3deg);
+      }
+      100% {
+        transform: scale(1.38) rotate(8deg);
+        opacity: 0;
+        filter: blur(6px);
+      }
+    }
+
+    /* ظهور سطور الرسالة تدريجياً */
+    .reveal-line {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-line.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* نبض خفيف للتلميح */
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 0.55; transform: translateY(0); }
+      50% { opacity: 0.95; transform: translateY(-2px); }
+    }
+
+    .hint-pulse {
+      animation: gentlePulse 2.8s ease-in-out infinite;
+    }
+
+    /* طبقة الجسيمات الذهبية */
+    #sparkles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+
+    #sparkles-canvas.active {
+      opacity: 1;
+    }
+
+    /* شريط أدوات عائم بسيط */
+    .floating-bar {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(243, 242, 239, 0.78);
+      border: 1px solid rgba(44, 40, 37, 0.12);
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #f3f2ef !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen relative flex flex-col items-center justify-center px-4 py-10 sm:py-14">
+  <!-- خلفية الورق -->
+  <div class="paper-surface" aria-hidden="true"></div>
+
+  <!-- جسيمات الغبار الذهبي المتساقطة -->
+  <canvas id="sparkles-canvas" aria-hidden="true"></canvas>
+
+  <!-- الحاوية الرئيسية للرسالة -->
+  <main class="relative z-10 w-full max-w-[560px] mx-auto flex flex-col items-center justify-center min-h-[78vh]">
+
+    <!-- الحالة المغلقة / المختومة -->
+    <section
+      id="sealed-view"
+      class="w-full flex flex-col items-center justify-center text-center py-12 px-4 transition-all duration-700"
+      aria-label="رسالة مختومة"
+    >
+      <h1
+        id="sealed-heading"
+        class="font-calligraphy text-[2rem] sm:text-[2.55rem] leading-[1.6] text-[#26221f] tracking-wide mb-3"
+      >
+        إلى أختي وحبيبة قلبي..
+      </h1>
+      <p
+        id="sealed-year"
+        class="font-letter text-lg sm:text-xl text-[#635b53] mb-10"
+      >
+        مع بداية العام الجديد ٢٠٢٧
+      </p>
+
+      <!-- ختم الشمع العنابي -->
+      <button
+        id="open-seal-btn"
+        type="button"
+        class="wax-seal-btn flex flex-col items-center justify-center"
+        aria-label="اضغط على الختم لفتح الرسالة"
+      >
+        <div id="seal-svg-closed"></div>
+        <span class="hint-pulse mt-5 text-sm sm:text-[0.95rem] text-[#6d645b] font-letter">
+          اضغط على الختم لفتح الرسالة
+        </span>
+      </button>
+    </section>
+
+    <!-- الحالة المفتوحة / نص الرسالة الكامل -->
+    <article
+      id="letter-view"
+      class="hidden w-full flex-col items-center text-center px-3 sm:px-7 py-6 sm:py-10"
+      aria-label="محتوى الرسالة"
+    >
+      <div class="w-full space-y-7 sm:space-y-8">
+        <!-- العنوان -->
+        <h2
+          id="letter-heading"
+          class="reveal-line font-calligraphy text-[1.9rem] sm:text-[2.35rem] text-[#26221f] mb-8"
+        >
+          إلى أختي الغالية..
+        </h2>
+
+        <!-- الفقرة الأولى -->
+        <p
+          id="letter-p1"
+          class="reveal-line font-letter text-[1.28rem] sm:text-[1.48rem] leading-[2.15] text-[#2d2824]"
+        >
+          مع إشراقة عام جديد، أرى فيكِ دفء الحياة ولطفها، أنتِ الصديقة الأقرب، والقلب الذي يفهمني دون كلام، والسند اللطيف الذي أتّكئ عليه حين تضيق بي الدنيا.
+        </p>
+
+        <!-- الفقرة الثانية -->
+        <p
+          id="letter-p2"
+          class="reveal-line font-letter text-[1.28rem] sm:text-[1.48rem] leading-[2.15] text-[#2d2824]"
+        >
+          أسأل الله في هذا العام الجديد أن يُسعد قلبكِ، وأن يحقق لكِ كل ما تتمنين، ويملأ أيامكِ فرحاً وطمأنينة، ويحفظكِ لي يا بسمة الأيام ونور حياتي.
+        </p>
+
+        <!-- السطور الختامية -->
+        <div class="pt-4 space-y-2.5">
+          <p class="reveal-line font-letter text-[1.22rem] sm:text-[1.38rem] leading-[1.95] text-[#453e38]">
+            دمتِ لي حباً لا ينتهي، ونوراً لا ينطفئ،
+          </p>
+          <p class="reveal-line font-letter text-[1.22rem] sm:text-[1.38rem] leading-[1.95] text-[#453e38]">
+            وكل عام وأنتِ بخير وفي أتم عافية،
+          </p>
+          <p class="reveal-line font-calligraphy text-[1.45rem] sm:text-[1.68rem] leading-[1.9] text-[#26221f] pt-1">
+            كل عام وأنتِ قطعة من روحي.
+          </p>
+        </div>
+
+        <!-- الختم الشمعي في أسفل الرسالة -->
+        <div class="reveal-line pt-10 pb-6 flex flex-col items-center justify-center">
+          <div id="seal-svg-bottom" class="opacity-95 drop-shadow-md"></div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- شريط تحكم عائم بسيط وغير مزعج -->
+  <nav
+    class="no-print fixed bottom-4 left-1/2 -translate-x-1/2 z-20 floating-bar rounded-full px-3 py-2 flex items-center gap-1.5 sm:gap-2 shadow-sm"
+    aria-label="خيارات الرسالة"
+  >
+    <button
+      id="replay-btn"
+      type="button"
+      class="px-3 py-1.5 rounded-full text-xs sm:text-sm text-[#3c3631] hover:bg-black/5 transition"
+    >
+      إعادة الختم
+    </button>
+    <span class="text-[#b8b0a5]" aria-hidden="true">|</span>
+    <button
+      id="customize-btn"
+      type="button"
+      class="px-3 py-1.5 rounded-full text-xs sm:text-sm text-[#3c3631] hover:bg-black/5 transition"
+    >
+      تخصيص
+    </button>
+    <span class="text-[#b8b0a5]" aria-hidden="true">|</span>
+    <button
+      id="copy-btn"
+      type="button"
+      class="px-3 py-1.5 rounded-full text-xs sm:text-sm text-[#7c1d23] font-medium hover:bg-[#7c1d23]/10 transition"
+    >
+      نسخ النص
+    </button>
+  </nav>
+
+  <!-- إشعار منبثق خفيف بدل alert -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="no-print fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-300 bg-[#2c2825] text-[#f3f2ef] text-xs sm:text-sm px-4 py-2 rounded-full shadow-lg"
+  >
+    تم النسخ
+  </div>
+
+  <!-- نافذة تخصيص بسيطة -->
+  <div
+    id="customize-modal"
+    class="no-print fixed inset-0 z-40 hidden items-center justify-center bg-black/35 backdrop-blur-[2px] px-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="w-full max-w-sm rounded-2xl bg-[#f7f6f3] border border-[#2c2825]/15 p-6 shadow-xl text-right">
+      <h3 id="modal-title" class="font-calligraphy text-xl text-[#26221f] mb-4">
+        تخصيص الرسالة
+      </h3>
+      <div class="space-y-4">
+        <div>
+          <label for="input-recipient" class="block text-xs text-[#5d554d] mb-1">
+            صفة أو اسم المُهدى إليه
+          </label>
+          <input
+            id="input-recipient"
+            type="text"
+            class="w-full rounded-xl border border-[#2c2825]/20 bg-white/80 px-3 py-2 text-sm text-[#26221f] focus:outline-none focus:border-[#7c1d23]"
+            placeholder="أختي الغالية"
+          />
+        </div>
+        <div>
+          <label for="input-year" class="block text-xs text-[#5d554d] mb-1">
+            السنة الجديدة
+          </label>
+          <input
+            id="input-year"
+            type="text"
+            class="w-full rounded-xl border border-[#2c2825]/20 bg-white/80 px-3 py-2 text-sm text-[#26221f] focus:outline-none focus:border-[#7c1d23]"
+            placeholder="٢٠٢٧"
+          />
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-2">
+        <button
+          id="cancel-modal-btn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm text-[#5d554d] hover:bg-black/5 transition"
+        >
+          إلغاء
+        </button>
+        <button
+          id="save-modal-btn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm bg-[#7c1d23] text-white hover:bg-[#64161b] transition"
+        >
+          حفظ التغييرات
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * توليد SVG الختم الشمعي العنابي بنقش وردة واقعي
+     */
+    function createWaxSealSVG(size = 96) {
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="waxGrad-${size}" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#c43e46" />
+              <stop offset="48%" stop-color="#8b1f25" />
+              <stop offset="88%" stop-color="#5a1216" />
+              <stop offset="100%" stop-color="#400b0e" />
+            </radialGradient>
+            <filter id="waxShadow-${size}" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#3b0b0e" flood-opacity="0.32" />
+            </filter>
+          </defs>
+          <g filter="url(#waxShadow-${size})">
+            <!-- حافة الشمع العضوية -->
+            <path
+              d="M60 11 C71 9, 80 16, 90 19 C100 22, 105 34, 108 44 C112 55, 108 67, 105 78 C102 89, 96 99, 85 104 C75 109, 67 112, 56 110 C45 108, 35 105, 26 98 C17 91, 13 80, 11 69 C9 58, 12 46, 17 36 C22 26, 30 18, 41 14 C48 11, 54 12, 60 11 Z"
+              fill="url(#waxGrad-${size})"
+            />
+            <!-- حلقة غائرة داخل الختم -->
+            <circle cx="60" cy="61" r="34" stroke="#470c10" stroke-width="2.2" fill="none" opacity="0.65" />
+            <circle cx="60" cy="60" r="32.5" stroke="#d97b80" stroke-width="0.9" fill="none" opacity="0.35" />
+            <!-- نقش الوردة -->
+            <g transform="translate(60, 61)" stroke="#430a0d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.82">
+              <path d="M0 -18 C8 -16, 15 -9, 14 0 C13 9, 6 16, -2 17 C-11 18, -17 10, -16 1 C-15 -7, -9 -14, 0 -18 Z" />
+              <path d="M-2 -11 C5 -11, 9 -6, 8 1 C7 7, 2 10, -3 9 C-8 8, -10 3, -9 -2" />
+              <path d="M-1 -5 C2 -5, 4 -2, 3 1 C2 4, -1 4, -3 2" />
+              <path d="M12 10 C17 14, 21 19, 20 24" />
+              <path d="M15 16 C10 17, 7 20, 6 24" />
+              <path d="M18 18 C22 18, 25 20, 26 23" />
+            </g>
+            <!-- انعكاس ضوئي ناعم -->
+            <ellipse cx="42" cy="34" rx="11" ry="5.5" transform="rotate(-28 42 34)" fill="#ffffff" opacity="0.16" />
+          </g>
+        </svg>
+      `;
+    }
+
+    // حقن الختم في الموضعين
+    document.getElementById('seal-svg-closed').innerHTML = createWaxSealSVG(104);
+    document.getElementById('seal-svg-bottom').innerHTML = createWaxSealSVG(84);
+
+    // عناصر الواجهة
+    const sealedView = document.getElementById('sealed-view');
+    const letterView = document.getElementById('letter-view');
+    const openSealBtn = document.getElementById('open-seal-btn');
+    const replayBtn = document.getElementById('replay-btn');
+    const customizeBtn = document.getElementById('customize-btn');
+    const copyBtn = document.getElementById('copy-btn');
+    const toast = document.getElementById('toast');
+    const modal = document.getElementById('customize-modal');
+    const cancelModalBtn = document.getElementById('cancel-modal-btn');
+    const saveModalBtn = document.getElementById('save-modal-btn');
+    const inputRecipient = document.getElementById('input-recipient');
+    const inputYear = document.getElementById('input-year');
+    const sparklesCanvas = document.getElementById('sparkles-canvas');
+
+    let currentRecipient = 'أختي الغالية';
+    let currentYear = '٢٠٢٧';
+    let isOpening = false;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2200);
+    }
+
+    function revealLetterLines() {
+      const lines = letterView.querySelectorAll('.reveal-line');
+      lines.forEach((el) => el.classList.remove('is-visible'));
+      lines.forEach((el, index) => {
+        setTimeout(() => {
+          el.classList.add('is-visible');
+        }, 180 + index * 280);
+      });
+    }
+
+    function openLetter() {
+      if (isOpening) return;
+      isOpening = true;
+
+      openSealBtn.classList.add('cracking');
+      sparklesCanvas.classList.add('active');
+
+      setTimeout(() => {
+        sealedView.classList.add('hidden');
+        letterView.classList.remove('hidden');
+        letterView.classList.add('flex');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        revealLetterLines();
+        isOpening = false;
+      }, 650);
+    }
+
+    function resetToSealed() {
+      isOpening = false;
+      letterView.classList.add('hidden');
+      letterView.classList.remove('flex');
+      letterView.querySelectorAll('.reveal-line').forEach((el) => el.classList.remove('is-visible'));
+
+      openSealBtn.classList.remove('cracking');
+      sealedView.classList.remove('hidden');
+      sparklesCanvas.classList.remove('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    openSealBtn.addEventListener('click', openLetter);
+    replayBtn.addEventListener('click', resetToSealed);
+
+    // نافذة التخصيص
+    customizeBtn.addEventListener('click', () => {
+      inputRecipient.value = currentRecipient;
+      inputYear.value = currentYear;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    cancelModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    saveModalBtn.addEventListener('click', () => {
+      const nextRecipient = (inputRecipient.value || '').trim() || 'أختي الغالية';
+      const nextYear = (inputYear.value || '').trim() || '٢٠٢٧';
+      currentRecipient = nextRecipient;
+      currentYear = nextYear;
+
+      document.getElementById('sealed-heading').textContent = `إلى ${currentRecipient} وحبيبة قلبي..`;
+      document.getElementById('sealed-year').textContent = `مع بداية العام الجديد ${currentYear}`;
+      document.getElementById('letter-heading').textContent = `إلى ${currentRecipient}..`;
+      document.title = `إلى ${currentRecipient} — العام الجديد ${currentYear}`;
+
+      closeModal();
+      showToast('تم تحديث الرسالة');
+    });
+
+    // نسخ نص الرسالة
+    copyBtn.addEventListener('click', () => {
+      const fullText = [
+        document.getElementById('letter-heading').textContent.trim(),
+        '',
+        document.getElementById('letter-p1').textContent.trim(),
+        '',
+        document.getElementById('letter-p2').textContent.trim(),
+        '',
+        'دمتِ لي حباً لا ينتهي، ونوراً لا ينطفئ،',
+        'وكل عام وأنتِ بخير وفي أتم عافية،',
+        'كل عام وأنتِ قطعة من روحي.'
+      ].join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = fullText;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ نص الرسالة');
+      } catch (err) {
+        showToast('تعذر النسخ تلقائياً');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    });
+
+    // جسيمات ذهبية دافئة متساقطة
+    (function initSparkles() {
+      const ctx = sparklesCanvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let particles = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        sparklesCanvas.width = Math.floor(width * dpr);
+        sparklesCanvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createParticles() {
+        const count = width < 640 ? 28 : 48;
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 0.9 + Math.random() * 2.1,
+          speedY: 0.35 + Math.random() * 0.75,
+          drift: (Math.random() - 0.5) * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.25 + Math.random() * 0.55
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.y += p.speedY;
+          p.phase += 0.025;
+          p.x += p.drift + Math.sin(p.phase) * 0.25;
+
+          if (p.y > height + 12) {
+            p.y = -12;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -12) p.x = width + 12;
+          if (p.x > width + 12) p.x = -12;
+
+          const twinkle = p.alpha * (0.65 + 0.35 * Math.sin(p.phase * 1.7));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(212, 175, 55, ${twinkle.toFixed(3)})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      createParticles();
+      window.addEventListener('resize', () => {
+        resize();
+        createParticles();
+      });
+      draw();
+    })();
+  </script>
+</body>
+</html>
